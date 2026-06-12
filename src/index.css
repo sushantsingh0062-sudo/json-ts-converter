@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-dark-bg: #0f111a;
+  --color-dark-panel: #1a1d24;
+  --color-dark-border: #2c313c;
+  
+  --animate-slide-up: slide-up 0.3s ease-out;
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  --color-dark-text: #a6accd;
+  --color-dark-accent: #82aaff;
+  --color-dark-success: #c3e88d;
+  --color-dark-error: #f07178;
+
+  --color-light-bg: #f3f4f6;
+  --color-light-panel: #ffffff;
+  --color-light-border: #e5e7eb;
+  --color-light-text: #374151;
+  --color-light-accent: #3b82f6;
+  --color-light-success: #10b981;
+  --color-light-error: #ef4444;
+}
+
+@layer base {
+  body {
+    @apply antialiased text-light-text bg-light-bg transition-colors duration-200;
+  }
+  
+  .dark body {
+    @apply text-dark-text bg-dark-bg;
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-md border border-white/20 shadow-xl;
+  }
+  .dark  .glass-panel {
+    @apply bg-white/70 dark:bg-dark-panel/80 backdrop-blur-xl border border-gray-200/50 dark:border-dark-border/50 shadow-lg;
+  }
+
+  .glass-card {
+    @apply bg-white/50 dark:bg-[#20242d]/80 backdrop-blur-md border border-gray-200/40 dark:border-gray-700/50 shadow-md;
+  }
+
+  .premium-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(156, 163, 175, 0.5) transparent;
+  }
+  
+  .premium-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  
+  .premium-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .premium-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+  }
+
+  .premium-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-600;
+  }
+
+  .editor-container textarea {
+    outline: none !important;
+  }
+  
+  .read-only-editor textarea {
+    cursor: default !important;
+  }
+  
+  /* Split Pane Resizer */
+  .PanelResizeHandle {
+    @apply relative flex items-center justify-center transition-colors hover:bg-blue-500/20 active:bg-blue-500/40 w-2 md:w-1 mx-[-1px] z-10;
+  }
+  .PanelResizeHandle::after {
+    content: '';
+    @apply absolute w-[1px] h-full bg-gray-200 dark:bg-dark-border transition-all;
+  }
+  .PanelResizeHandle:hover::after {
+    @apply bg-blue-500 w-1;
+  }
+}
+
+/* PrismJS Syntax Highlighting Theme Customization */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: #374151; /* light text */
+  text-shadow: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  tab-size: 2;
+  hyphens: none;
+}
+
+.dark code[class*="language-"],
+.dark pre[class*="language-"] {
+  color: #a6accd; /* dark text */
+}
+
+/* Tokens for Light Mode */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #9ca3af;
+  font-style: italic;
+}
+.token.punctuation { color: #6b7280; }
+.token.namespace { opacity: .7; }
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #ef4444;
+}
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #10b981;
+}
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #8b5cf6;
+}
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #3b82f6;
+}
+.token.function,
+.token.class-name {
+  color: #f59e0b;
+}
+
+/* Tokens for Dark Mode (Material Palenight inspired) */
+.dark .token.comment,
+.dark .token.prolog,
+.dark .token.doctype,
+.dark .token.cdata {
+  color: #676e95;
+  font-style: italic;
+}
+.dark .token.punctuation { color: #89ddff; }
+.dark .token.namespace { opacity: .7; }
+.dark .token.property,
+.dark .token.tag,
+.dark .token.boolean,
+.dark .token.number,
+.dark .token.constant,
+.dark .token.symbol,
+.dark .token.deleted {
+  color: #f07178;
+}
+.dark .token.selector,
+.dark .token.attr-name,
+.dark .token.string,
+.dark .token.char,
+.dark .token.builtin,
+.dark .token.inserted {
+  color: #c3e88d;
+}
+.dark .token.operator,
+.dark .token.entity,
+.dark .token.url,
+.dark .language-css .token.string,
+.dark .style .token.string {
+  color: #89ddff;
+}
+.dark .token.atrule,
+.dark .token.attr-value,
+.dark .token.keyword {
+  color: #c792ea;
+}
+.dark .token.function,
+.dark .token.class-name {
+  color: #82aaff;
+}
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+.token.italic {
+  font-style: italic;
+}
+.token.entity {
+  cursor: help;
+}
