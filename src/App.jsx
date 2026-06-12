@@ -9,9 +9,14 @@ import ErrorBanner from './components/ErrorBanner';
 import Toast from './components/Toast';
 import { useCompilerStore } from './store/useCompilerStore';
 import { AnimatePresence } from 'framer-motion';
-
-const App: React.FC = () => {
-  const { theme, formatJson, tsOutput, showToast, activeSidebarTab } = useCompilerStore();
+const App = () => {
+  const {
+    theme,
+    formatJson,
+    tsOutput,
+    showToast,
+    activeSidebarTab
+  } = useCompilerStore();
 
   // Apply dark mode class to html element
   useEffect(() => {
@@ -24,14 +29,14 @@ const App: React.FC = () => {
 
   // Global Keyboard Shortcuts
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = e => {
       // Ctrl/Cmd + Enter to format
       if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
         e.preventDefault();
         formatJson();
         showToast("JSON Formatted");
       }
-      
+
       // Ctrl/Cmd + Shift + C to copy TS output
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'c') {
         e.preventDefault();
@@ -41,13 +46,10 @@ const App: React.FC = () => {
         }
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [formatJson, tsOutput, showToast]);
-
-  return (
-    <div className="h-screen w-screen flex flex-col font-sans selection:bg-blue-200 selection:text-blue-900 dark:selection:bg-blue-900 dark:selection:text-blue-100 transition-colors duration-300 bg-gray-50 dark:bg-dark-bg overflow-hidden">
+  return <div className="h-screen w-screen flex flex-col font-sans selection:bg-blue-200 selection:text-blue-900 dark:selection:bg-blue-900 dark:selection:text-blue-100 transition-colors duration-300 bg-gray-50 dark:bg-dark-bg overflow-hidden">
       <Header />
       
       <div className="flex flex-1 overflow-hidden relative">
@@ -66,8 +68,6 @@ const App: React.FC = () => {
       </div>
 
       <Toast />
-    </div>
-  );
+    </div>;
 };
-
 export default App;

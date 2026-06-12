@@ -3,23 +3,26 @@ import { useCompilerStore } from '../store/useCompilerStore';
 import { FiActivity } from 'react-icons/fi';
 import { LineChart, Line, XAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { motion } from 'framer-motion';
-
-const StatisticsPanel: React.FC = () => {
-  const { history, telemetry } = useCompilerStore();
-
+const StatisticsPanel = () => {
+  const {
+    history,
+    telemetry
+  } = useCompilerStore();
   const chartData = [...history].reverse().map((item, index) => ({
     name: `T-${history.length - index}`,
     time: item.telemetry?.parseTime || 0,
     keys: item.telemetry?.totalKeys || 0
   }));
-
-  return (
-    <motion.div 
-      initial={{ opacity: 0, x: -20 }}
-      animate={{ opacity: 1, x: 0 }}
-      exit={{ opacity: 0, x: -20 }}
-      className="absolute md:relative z-10 flex flex-col h-full bg-[#fcfcfc] dark:bg-[#1a1d24] border-r border-gray-200 dark:border-dark-border w-72 shrink-0 shadow-xl md:shadow-sm"
-    >
+  return <motion.div initial={{
+    opacity: 0,
+    x: -20
+  }} animate={{
+    opacity: 1,
+    x: 0
+  }} exit={{
+    opacity: 0,
+    x: -20
+  }} className="absolute md:relative z-10 flex flex-col h-full bg-[#fcfcfc] dark:bg-[#1a1d24] border-r border-gray-200 dark:border-dark-border w-72 shrink-0 shadow-xl md:shadow-sm">
       <div className="flex items-center space-x-2 px-5 py-4 border-b border-gray-200 dark:border-dark-border">
         <FiActivity className="w-4 h-4 text-green-500" />
         <h2 className="font-semibold text-sm text-gray-700 dark:text-gray-300 uppercase tracking-wider">Statistics</h2>
@@ -51,19 +54,27 @@ const StatisticsPanel: React.FC = () => {
         </div>
 
         {/* Charts */}
-        {chartData.length > 1 && (
-          <div className="space-y-3">
+        {chartData.length > 1 && <div className="space-y-3">
             <h3 className="text-xs font-bold text-gray-500 uppercase">Performance History</h3>
             
             <div className="glass-card rounded-lg p-3 h-32">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
                   <XAxis dataKey="name" hide />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: '#1a1d24', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
-                    itemStyle={{ color: '#60a5fa' }}
-                  />
-                  <Line type="monotone" dataKey="time" stroke="#3b82f6" strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 5 }} />
+                  <Tooltip contentStyle={{
+                backgroundColor: '#1a1d24',
+                border: 'none',
+                borderRadius: '8px',
+                color: '#fff',
+                fontSize: '12px'
+              }} itemStyle={{
+                color: '#60a5fa'
+              }} />
+                  <Line type="monotone" dataKey="time" stroke="#3b82f6" strokeWidth={2} dot={{
+                r: 3
+              }} activeDot={{
+                r: 5
+              }} />
                 </LineChart>
               </ResponsiveContainer>
               <div className="text-[10px] text-center text-gray-500 mt-1">Parse Time (ms)</div>
@@ -73,20 +84,26 @@ const StatisticsPanel: React.FC = () => {
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData}>
                   <XAxis dataKey="name" hide />
-                  <Tooltip 
-                    contentStyle={{ backgroundColor: '#1a1d24', border: 'none', borderRadius: '8px', color: '#fff', fontSize: '12px' }}
-                    itemStyle={{ color: '#a78bfa' }}
-                  />
-                  <Line type="monotone" dataKey="keys" stroke="#8b5cf6" strokeWidth={2} dot={{ r: 3 }} activeDot={{ r: 5 }} />
+                  <Tooltip contentStyle={{
+                backgroundColor: '#1a1d24',
+                border: 'none',
+                borderRadius: '8px',
+                color: '#fff',
+                fontSize: '12px'
+              }} itemStyle={{
+                color: '#a78bfa'
+              }} />
+                  <Line type="monotone" dataKey="keys" stroke="#8b5cf6" strokeWidth={2} dot={{
+                r: 3
+              }} activeDot={{
+                r: 5
+              }} />
                 </LineChart>
               </ResponsiveContainer>
               <div className="text-[10px] text-center text-gray-500 mt-1">Complexity (Keys)</div>
             </div>
-          </div>
-        )}
+          </div>}
       </div>
-    </motion.div>
-  );
+    </motion.div>;
 };
-
 export default StatisticsPanel;

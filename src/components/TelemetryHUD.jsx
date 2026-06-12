@@ -1,19 +1,33 @@
 import React from 'react';
 import { useCompilerStore } from '../store/useCompilerStore';
 import { FiActivity, FiKey, FiBox, FiLayers, FiClock } from 'react-icons/fi';
-
-const TelemetryHUD: React.FC = () => {
-  const { telemetry, error } = useCompilerStore();
-
-  const metrics = [
-    { label: 'Total Keys', value: telemetry.totalKeys, icon: <FiKey className="w-4 h-4" />, color: 'text-blue-500' },
-    { label: 'Interfaces', value: telemetry.totalInterfaces, icon: <FiBox className="w-4 h-4" />, color: 'text-purple-500' },
-    { label: 'Max Depth', value: telemetry.nestingDepth, icon: <FiLayers className="w-4 h-4" />, color: 'text-green-500' },
-    { label: 'Parse Time', value: `${telemetry.parseTime}ms`, icon: <FiClock className="w-4 h-4" />, color: 'text-orange-500' },
-  ];
-
-  return (
-    <div className="glass-panel rounded-xl shadow-lg border border-gray-200 dark:border-dark-border p-5">
+const TelemetryHUD = () => {
+  const {
+    telemetry,
+    error
+  } = useCompilerStore();
+  const metrics = [{
+    label: 'Total Keys',
+    value: telemetry.totalKeys,
+    icon: <FiKey className="w-4 h-4" />,
+    color: 'text-blue-500'
+  }, {
+    label: 'Interfaces',
+    value: telemetry.totalInterfaces,
+    icon: <FiBox className="w-4 h-4" />,
+    color: 'text-purple-500'
+  }, {
+    label: 'Max Depth',
+    value: telemetry.nestingDepth,
+    icon: <FiLayers className="w-4 h-4" />,
+    color: 'text-green-500'
+  }, {
+    label: 'Parse Time',
+    value: `${telemetry.parseTime}ms`,
+    icon: <FiClock className="w-4 h-4" />,
+    color: 'text-orange-500'
+  }];
+  return <div className="glass-panel rounded-xl shadow-lg border border-gray-200 dark:border-dark-border p-5">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center space-x-2">
           <FiActivity className="text-gray-500 dark:text-gray-400" />
@@ -28,18 +42,14 @@ const TelemetryHUD: React.FC = () => {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        {metrics.map((metric, idx) => (
-          <div key={idx} className="flex flex-col p-3 bg-gray-50 dark:bg-[#1a1d24] rounded-lg border border-gray-100 dark:border-[#2c313c]">
+        {metrics.map((metric, idx) => <div key={idx} className="flex flex-col p-3 bg-gray-50 dark:bg-[#1a1d24] rounded-lg border border-gray-100 dark:border-[#2c313c]">
             <div className="flex items-center space-x-2 mb-1">
               <span className={metric.color}>{metric.icon}</span>
               <span className="text-xs text-gray-500 dark:text-gray-400 font-medium">{metric.label}</span>
             </div>
             <span className="text-xl font-bold text-gray-800 dark:text-gray-100">{metric.value}</span>
-          </div>
-        ))}
+          </div>)}
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default TelemetryHUD;

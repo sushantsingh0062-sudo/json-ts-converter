@@ -1,16 +1,14 @@
 import React from 'react';
 import { useCompilerStore } from '../store/useCompilerStore';
 import { FiAlertCircle } from 'react-icons/fi';
-
-const ErrorBanner: React.FC = () => {
-  const { error } = useCompilerStore();
-
+const ErrorBanner = () => {
+  const {
+    error
+  } = useCompilerStore();
   if (!error) return null;
-
-  return (
-    <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-4 rounded-r-lg mb-6 shadow-sm">
+  return <div className="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-4 rounded-r-lg mb-6 shadow-sm">
       <div className="flex items-start">
-        <div className="flex-shrink-0">
+        <div className="shrink-0">
           <FiAlertCircle className="h-5 w-5 text-red-500 dark:text-red-400 mt-0.5" />
         </div>
         <div className="ml-3">
@@ -22,8 +20,6 @@ const ErrorBanner: React.FC = () => {
           </div>
         </div>
       </div>
-    </div>
-  );
+    </div>;
 };
-
 export default ErrorBanner;
